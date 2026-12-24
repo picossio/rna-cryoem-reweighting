@@ -6,7 +6,7 @@ image?
 
 !!! info "Inputs"
     - CryoEM particle images (see [CryoEM particles](inputs-cryoem.md))
-    - Representative conformations from [Stage 1](stage2-conformational-subset.md)
+    - Representative conformations from [Stage 1](stage1-conformational-subset.md)
 
 ## Method
 
@@ -139,7 +139,7 @@ inference/set_0/J1651/
 - **Values** are the classifier's logits. Softmaxed along a row they are the
   posterior over the columns under the uniform prior used in training, so each
   row is log *p*(image | structure) up to an additive constant that is the same
-  across the row. [Stage 3](stage4-reweighting.md) is invariant to that
+  across the row. [Stage 3](stage3-reweighting.md) is invariant to that
   constant, so the file is used as it is. Compare values within a row, never
   between rows.
 
@@ -178,9 +178,9 @@ is *amortised*: learned once, then one forward pass per particle.
     compositional species. When the sample contains several species — for
     P4-P6, monomer conformations alongside dimers and a junk/noise class with
     cryoSBI — the extra columns are additional mixture components, that will
-    be reweighted in [Stage 3](stage4-reweighting.md).
+    be reweighted in [Stage 3](stage3-reweighting.md).
 
 !!! success "Outputs"
     - Image-to-structure likelihood matrix
 
-Next: [3. Ensemble reweighting →](stage4-reweighting.md)
+Next: [3. Ensemble reweighting →](stage3-reweighting.md)

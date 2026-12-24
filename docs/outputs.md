@@ -9,7 +9,7 @@ samples drawn from it.
       includes both compositional and conformational species, as for P4-P6.
     - **Conformational samples from the probability distribution** — a final
       ensemble of 3D RNA conformations, sampled from the Gaussian mixture
-      model built in [Stage 4](stage5-gmm.md). Each sample is a plausible
+      model built in [Stage 4](stage4-gmm.md). Each sample is a plausible
       structure consistent with both the physics-based sampling in
       [Prior ensemble](inputs-cg-sampling.md) and the experimental cryoEM
       images used throughout the pipeline.
@@ -17,8 +17,8 @@ samples drawn from it.
 ## Where to find it
 
 Everything lives under the `--output_root` given to
-[Stage 4](stage5-gmm.md), keyed by **job** (one experimental condition) and
-**set** (one clustering from [Stage 1](stage2-conformational-subset.md)):
+[Stage 4](stage4-gmm.md), keyed by **job** (one experimental condition) and
+**set** (one clustering from [Stage 1](stage1-conformational-subset.md)):
 
 ```
 /data/gmm_results/my_system/
@@ -58,7 +58,7 @@ cryoGMM carries the analysis used in the paper as two further steps of its
   — draw from the fitted mixture for each condition and reduce every sampled
   structure to a few interpretable numbers, alongside the same quantities
   measured on the prior ensemble for reference. Weight statistics are averaged
-  across your [sets](stage2-conformational-subset.md#how-many-sets), which is
+  across your [sets](stage1-conformational-subset.md#how-many-sets), which is
   where the error bars come from.
 - **[Figures](https://github.com/minhuanli/cryoGMM/blob/master/docs/tutorial.md#step-2-generate-figures)**
   — three views of the result: the CV distribution per condition, stacked for

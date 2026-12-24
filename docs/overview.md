@@ -60,5 +60,5 @@ sampling package, which is outside this pipeline; see
 
 Each stage has its own page — see [CryoEM particles](inputs-cryoem.md) and
 [Prior ensemble](inputs-cg-sampling.md) for what feeds the pipeline,
-then walk through [Stage 1](stage2-conformational-subset.md) onward, and
+then walk through [Stage 1](stage1-conformational-subset.md) onward, and
 [Outputs](outputs.md) for what you get out the other end.

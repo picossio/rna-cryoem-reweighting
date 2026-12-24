@@ -1,6 +1,6 @@
 # 3. Ensemble reweighting
 
-The likelihood matrix from [Stage 2](stage3-likelihood.md) says how well each
+The likelihood matrix from [Stage 2](stage2-likelihood.md) says how well each
 representative conformation explains each particle image. What it does not say
 is how *populated* each conformation is. This stage recovers that: a set of
 weights over the subset, fitted so the weighted ensemble best explains the
@@ -8,7 +8,7 @@ observed images.
 
 !!! info "Inputs"
     - Image-to-structure log-likelihood matrix from
-      [Stage 2](stage3-likelihood.md) — shape `(n_images, n_structures)`
+      [Stage 2](stage2-likelihood.md) — shape `(n_images, n_structures)`
 
 ## Running it
 
@@ -37,7 +37,7 @@ and a large matrix can be pushed onto a GPU with `--device cuda:0`.
 | Argument | Expected value |
 |----------|----------------|
 | `--log_likelihood` | **Required.** The matrix from Stage 2, `.npy` or `.pt`, shape `(n_images, n_structures)`. |
-| `--output` | **Required.** Where the weights go. `.pt` is what [Stage 4](stage5-gmm.md) reads; `.npy` also works. |
+| `--output` | **Required.** Where the weights go. `.pt` is what [Stage 4](stage4-gmm.md) reads; `.npy` also works. |
 | `--tol` | Early-stopping tolerance. Default `1e-3`. |
 | `--device` | `cpu` (default) or e.g. `cuda:0`. |
 | `--double` | Flag. Run in float64; helpful for small `--tol` or when many weights are near 0. |
@@ -98,7 +98,7 @@ ensemble will look much like the prior.
 
 Neither extreme is a failure on its own — a genuinely narrow ensemble *should*
 concentrate — but the value is worth comparing across your
-[sets](stage2-conformational-subset.md#how-many-sets) and different `tol`
+[sets](stage1-conformational-subset.md#how-many-sets) and different `tol`
 thresholds. Run with `--verbose` to
 watch the loss; it cannot increase, so an increase indicates a numerical
 problem, and `--double` is the first thing to try.
@@ -107,4 +107,4 @@ problem, and `--double` is the first thing to try.
     - **Weights** — reweighted probabilities for each representative
       conformation, one per column of the likelihood matrix, summing to 1
 
-Next: [4. Gaussian mixture model →](stage5-gmm.md)
+Next: [4. Gaussian mixture model →](stage4-gmm.md)

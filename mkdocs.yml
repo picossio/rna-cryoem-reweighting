@@ -42,9 +42,18 @@ nav:
       - "CryoEM particles": inputs-cryoem.md
       - "Prior ensemble": inputs-cg-sampling.md
   - Pipeline:
-      - "1. Conformational subset construction": stage2-conformational-subset.md
-      - "2. Likelihood": stage3-likelihood.md
-      - "3. Ensemble reweighting": stage4-reweighting.md
-      - "4. Gaussian mixture model": stage5-gmm.md
+      - "1. Conformational subset construction": stage1-conformational-subset.md
+      - "2. Likelihood": stage2-likelihood.md
+      - "3. Ensemble reweighting": stage3-reweighting.md
+      - "4. Gaussian mixture model": stage4-gmm.md
   - Outputs: outputs.md
   - About: about.md
+
+plugins:
+  - search
+  - redirects:
+      redirect_maps:
+        stage2-conformational-subset.md: stage1-conformational-subset.md
+        stage3-likelihood.md: stage2-likelihood.md
+        stage4-reweighting.md: stage3-reweighting.md
+        stage5-gmm.md: stage4-gmm.md

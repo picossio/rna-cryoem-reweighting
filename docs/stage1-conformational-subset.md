@@ -87,9 +87,9 @@ It writes one directory per clustering seed:
     set_1/ ...
 ```
 
-- `center_*.pdb` are the structures [Stage 2](stage3-likelihood.md) scores
+- `center_*.pdb` are the structures [Stage 2](stage2-likelihood.md) scores
   against the particle images.
-- The two `.npy` files are what [Stage 4](stage5-gmm.md) reads to build the
+- The two `.npy` files are what [Stage 4](stage4-gmm.md) reads to build the
   mixture model.
 - `clustering.png` is a diagnostic — see [Checking the result](#checking-the-result).
 
@@ -110,7 +110,7 @@ visits rarely may get no representative at all. FPS spreads the centers evenly
 over the *occupied region*, regardless of how often each part was visited. That
 is what you want here: the prior population of a conformation is exactly the
 thing the cryoEM data is supposed to correct, so the subset should not bake it
-in. This stage decides **coverage**; [Stage 3](stage4-reweighting.md) decides
+in. This stage decides **coverage**; [Stage 3](stage3-reweighting.md) decides
 population.
 
 The clusters matter as much as the centers. The spread of frames within a
@@ -123,7 +123,7 @@ members to estimate that from.
     `cluster_labels.npy` — it is the spread of that cluster's frames, estimated
     in a local PCA basis with a Ledoit-Wolf shrinkage estimator. In practice
     that calculation is done by cryoGMM's `gmm_build.py`, which you run in
-    [Stage 4](stage5-gmm.md); it is cached on disk and reused across all
+    [Stage 4](stage4-gmm.md); it is cached on disk and reused across all
     downstream jobs. Conceptually it belongs to this stage, even though it is
     not produced until Stage 4.
 
@@ -163,7 +163,7 @@ the closed state and the G6-A81 distance.
 
 `--n_clusters` trades resolution against statistics in both directions: more
 centers describe the conformational density more finely, but each cluster then
-holds fewer frames — a noisier local covariance — and [Stage 2](stage3-likelihood.md)
+holds fewer frames — a noisier local covariance — and [Stage 2](stage2-likelihood.md)
 has more structures to score against every particle image. 40 is a reasonable
 starting point for a system like P4-P6 with ~10⁵ frames.
 
@@ -224,7 +224,7 @@ space, with no large occupied area left without a nearby center.
 
 !!! note "About covariances"
     The local covariance for each representative is computed with
-    `cryogmm-build-gmm` in [Stage 4](stage5-gmm.md), which also requires the
-    reweighted cluster weights from [Stage 3](stage4-reweighting.md).
+    `cryogmm-build-gmm` in [Stage 4](stage4-gmm.md), which also requires the
+    reweighted cluster weights from [Stage 3](stage3-reweighting.md).
 
-Next: [2. Likelihood →](stage3-likelihood.md)
+Next: [2. Likelihood →](stage2-likelihood.md)

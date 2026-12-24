@@ -8,11 +8,11 @@ ensemble moved around within each cluster — and draws a full conformational
 ensemble from it.
 
 !!! info "Inputs"
-    - **Weights** from [Stage 3](stage4-reweighting.md)
-    - **Cluster assignment** from [Stage 1](stage2-conformational-subset.md) —
+    - **Weights** from [Stage 3](stage3-reweighting.md)
+    - **Cluster assignment** from [Stage 1](stage1-conformational-subset.md) —
       `center_idx.npy` and `cluster_labels.npy`
     - **Prior ensemble** trajectory and topology, the same ones clustered in
-      [Stage 1](stage2-conformational-subset.md)
+      [Stage 1](stage1-conformational-subset.md)
 
 ## Running it
 
@@ -129,7 +129,7 @@ Cluster 12: N=6, keepdims=3, need>=6 — identity whitener at cluster center (bo
 
 A handful of degenerate clusters is normal; many of them means the subset is
 too fine for the trajectory, and *K* should come down in
-[Stage 1](stage2-conformational-subset.md#how-many-clusters).
+[Stage 1](stage1-conformational-subset.md#how-many-clusters).
 
 You always get `--n_samples` structures back, so the thing to watch for is a
 warning saying otherwise:

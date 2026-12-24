@@ -30,4 +30,4 @@ several CG methods below, but do not provide implementation details here.
 !!! info "Inputs"
     - Conformational samples or long trajectories, in PDB format.
 
-Next: [1. Conformational subset construction →](stage2-conformational-subset.md)
+Next: [1. Conformational subset construction →](stage1-conformational-subset.md)
