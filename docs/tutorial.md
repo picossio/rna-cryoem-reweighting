@@ -4,38 +4,31 @@ This page runs the whole pipeline end to end on a small example, from a
 coarse-grained trajectory and a stack of particle images to a reweighted
 ensemble. The commands are the same ones described in the
 [Pipeline](stage1-conformational-subset.md) pages. Here they are wrapped in
-short scripts, one per step, so you can run them in order and compare what you
-get with the figures below. For the reasoning behind each stage, follow the
-links back to its Pipeline page.
+short scripts, one per step.
 
 ## The example
 
 The system is the **P4-P6 domain** of the *Tetrahymena* group I intron, the RNA
-studied in the paper. In its closed, crystallographic state (PDB 1GID) the
-molecule folds back on itself: the GAAA **tetraloop** (TL) docks into its
-receptor (TLR), and the **metal core** (MC) packs against the metal-core
-receptor (MCR). Opening either contact lets the two arms of the domain swing
+studied in [this paper](https://doi.org/10.64898/2026.10.11.758367). In its
+closed state the molecule folds back on itself, forming the **tetraloop** (TL) and **metal core** (MC) tertiary
+contacts. Opening either contact lets the two arms of the domain swing
 apart. The distance across each contact, together with the RMSD to the closed
 state, tracks how folded a conformation is.
 
 The **prior ensemble** is a set of Martini simulations of the monomer. It
 explores the open and intermediate states widely, but rarely comes close to the
-closed fold: only 0.3% of its frames lie within 6 Å RMSD of the crystal
-structure, and none closer than 4.5 Å.
+closed fold: only 0.3% of its frames lie within 6 Å RMSD of the closed
+structure.
 
 The **particles** are a small *closed control*: 1,346 particle images
-(dataset J1840) that were selected to be in the closed conformation. Because
-we know what these particles look like, we also know the answer the pipeline
-should give. Starting from a prior that sits mostly on open structures, the
-reweighting should move the population onto the few representatives closest to
-the closed state, and the final ensemble should have the tetraloop docked. This
-makes it a good way to check that every stage is set up correctly before
-pointing it at data where the answer is unknown.
+that were selected to be in the closed conformation (see
+[the paper](https://doi.org/10.64898/2026.10.11.758367)).
 
 !!! warning "A control, not a template for particle selection"
-    J1840 has been selected on conformation, so it is not an unbiased sample
-    of the particles in solution. That is what makes it useful as a control,
-    and also why it should not be copied for a real analysis: there, the
+    These particles have been selected on conformation, so they are not an
+    unbiased sample of the particles in solution. That is what makes them useful
+    as a control, and also why the selection should not be copied for a real
+    analysis: there, the
     particles must be an unclassified, i.i.d. sample, as described in
     [CryoEM particles](inputs-cryoem.md).
 
