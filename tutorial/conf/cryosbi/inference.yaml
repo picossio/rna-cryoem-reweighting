@@ -15,5 +15,5 @@ inference:
   max_batch_size: 512
   whitening: true
   invert_contrast: true       # flip sign of input images (matches simulator-positive vs MRC-negative density)
-  down_sampled_size: 128      # J1840 stacks are already 128 px @ 2.007 A (no crop)
+  down_sampled_size: 128      # Control Closed stacks are already 128 px @ 2.007 A (no crop)
   device: cuda                # falls back to cpu when CUDA isn't available

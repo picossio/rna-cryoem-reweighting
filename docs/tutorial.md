@@ -80,7 +80,7 @@ tutorial/
     02c_inference.sh
     03_reweight.sh       # Step 3
     04_gmm.sh            # Step 4
-    05_figures.sh        # the figures on this page
+    05_figures.sh        # the figure in Step 4
     *.py                 # helpers called by the scripts
   slurm/
     array.sbatch.example # template for running the per-set steps on a cluster
@@ -132,7 +132,7 @@ data/
     rmsd_to_closed_1GID_stride16.dat     # RMSD to closed, per frame (Å)
     dist_MC_G108-A183_stride16.dat       # MC/MCR distance, per frame (Å)
     dist_TL_A153-C223_stride16.dat       # TL/TLR distance, per frame (Å)
-  particles/J1840/
+  particles/control_closed/
     batch_0_downsample.mrc/.star         # 1,000 particles, 128 px, 2.007 Å/px
     batch_1_downsample.mrc/.star         # 346 particles
 ```
@@ -219,7 +219,7 @@ set.
 Next, each particle image is scored against the 20 representatives of each set.
 cryoSBI does this by training a classifier on simulated images of the
 representatives, then applying it to the particles. The configuration in
-`conf/cryosbi/` matches the J1840 images (128 px, 2.007 Å/px) and uses the
+`conf/cryosbi/` matches the Control Closed images (128 px, 2.007 Å/px) and uses the
 simulation settings of the paper, including the junk class, which adds one
 column to the likelihood matrix.
 
@@ -240,11 +240,11 @@ with real ones:
 python scripts/check_simulator.py \
     --sim_conf   conf/cryosbi/simulation.yaml \
     --model_file work/cryosbi/models/set_0.pt \
-    --particles  data/particles/J1840 \
+    --particles  data/particles/control_closed \
     --out        work/figures/check_simulator.png
 ```
 
-![Simulated training images (top) and J1840 particles (bottom)](assets/images/tutorial/check_simulator.jpg)
+![Simulated training images (top) and Control Closed particles (bottom)](assets/images/tutorial/check_simulator.jpg)
 
 The simulated images (top two rows) span a wide range of noise levels, defocus
 values and neighbouring particles. The experimental particles (bottom) should
@@ -286,11 +286,11 @@ for s in 0 1 2; do bash scripts/02c_inference.sh $s; done
 ```
 
 This takes a few seconds per set, and writes the likelihood matrix
-`work/cryosbi/inference/set_N/J1840/likelihoods.pt`: 1,346 rows (particles) by
+`work/cryosbi/inference/set_N/control_closed/likelihoods.pt`: 1,346 rows (particles) by
 21 columns (20 representatives and junk).
 
 !!! success "Outputs"
-    `work/cryosbi/inference/set_{0,1,2}/J1840/likelihoods.pt`
+    `work/cryosbi/inference/set_{0,1,2}/control_closed/likelihoods.pt`
 
 ## Step 3: Ensemble reweighting
 
@@ -301,41 +301,11 @@ bash scripts/03_reweight.sh      # cryoGMM environment
 ```
 
 For each set, `cryogmm-reweight` finds the weights of the 21 columns that best
-explain the particles; each run converges in under 100 iterations. The
-script `05_figures.sh` then sums the weights of each set by the RMSD of its
-representatives, and plots the mean and spread over the three sets against the
-prior:
-
-```bash
-bash scripts/05_figures.sh
-```
-
-![Reweighted population vs RMSD to the closed state](assets/images/tutorial/weights_vs_rmsd.png)
-
-This is the result the control is designed for. The prior puts about 3% of its
-frames within 9 Å of the closed state; after reweighting, nearly all of the
-population is there. The tetraloop distance tells the same story: most of the
-weight moves to representatives with the tetraloop docked, while the open
-structures near 100 Å, a large part of the prior, are left with almost none.
-
-![Reweighted population vs tetraloop–receptor distance](assets/images/tutorial/weights_vs_TL.png)
-
-The junk column takes about 7% of the weight. It is left out of these figures,
-and the 20 conformational weights are renormalised to 100%.
-
-### Checking the result
-
-The error bars are large, and it is worth seeing why. In sets 0 and 2, the
-closest representative (4.5 Å) takes 72% and 64% of the weight. Set 1 has no
-representative that close: its closest is at 5.5 Å, and the reweighting splits
-the population between it and a 7.9 Å structure whose tetraloop is not docked
-(24.6 Å across the contact, against 7.8 Å in the closed state). Each set describes the closed state with whatever representatives FPS
-happened to choose, and the spread between sets is the uncertainty this
-introduces. That is why the pipeline is run on several sets, and why the paper
-uses five.
+explain the particles; each run converges in under 100 iterations. The junk
+column takes about 7% of the weight; the rest goes to the 20 representatives.
 
 !!! success "Outputs"
-    `work/reweight/set_{0,1,2}/J1840/weights.pt`
+    `work/reweight/set_{0,1,2}/control_closed/weights.pt`
 
 ## Step 4: Gaussian mixture model
 
@@ -365,23 +335,45 @@ A cluster needs at least twice as many frames as dimensions; otherwise it falls
 back to a narrow Gaussian at its representative. None of the 60 clusters here
 needs the fallback. The closest call is a cluster of 38 frames that needed 20.
 
-The figures script also measures the tetraloop distance on the samples:
+### The reweighted ensemble
+
+To compare the ensemble with the prior, the figures script measures the
+tetraloop–receptor distance on every sample:
+
+```bash
+bash scripts/05_figures.sh
+```
 
 ![Tetraloop–receptor distance on the GMM samples vs the prior](assets/images/tutorial/gmm_samples_TL.png)
 
-About half of the samples have the tetraloop within 15 Å of its receptor,
-against 7% of the prior, and the open population is gone. The samples are
-somewhat broader than the weights in Step 3. Each Gaussian is centred on the
-mean of its cluster rather than on its representative, and FPS places
-representatives at the edges of their clusters. The 4.5 Å representative, for
-example, stands for frames between 4.5 and 12.6 Å from the closed state.
+This is the result the control is designed for. About half of the samples have
+the tetraloop within 15 Å of its receptor, against 7% of the prior, and the open
+structures near 100 Å, a large part of the prior, are gone. The samples are
+somewhat broader than the representatives alone would suggest. Each Gaussian is
+centred on the mean of its cluster rather than on its representative, and FPS
+places representatives at the edges of their clusters. The 4.5 Å
+representative, for example, stands for frames between 4.5 and 12.6 Å from the
+closed state.
 
 The sampler is not seeded, so your samples will differ from ours structure by
 structure. Their distribution should be the same.
 
+### Comparing the sets
+
+The three sets agree on the overall picture but differ in the details, and it is
+worth seeing why. In sets 0 and 2, the representative closest to the closed
+state (4.5 Å) takes 72% and 64% of the weight. Set 1 has no representative that
+close: its closest is at 5.5 Å, and the reweighting splits the population
+between it and a 7.9 Å structure whose tetraloop is not docked (24.6 Å across
+the contact, against 7.8 Å in the closed state). Each set describes the closed
+state with whatever representatives FPS happened to choose, and the spread
+between sets is the uncertainty this introduces. That is why the pipeline is run
+on several sets, and why the paper uses five.
+
 !!! success "Outputs"
-    `work/gmm/20_centers/Job_1840/Set_{0,1,2}/gmm_samples/` — 200 PDBs per set,
-    BB2 beads only; see [Outputs](outputs.md)
+    `work/gmm/20_centers/Job_1/Set_{0,1,2}/gmm_samples/` — 200 PDBs per set,
+    BB2 beads only; see [Outputs](outputs.md). cryoGMM labels each dataset
+    with a number, and the Control Closed set is job 1.
 
 ## Going further
 

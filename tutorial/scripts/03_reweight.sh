@@ -3,8 +3,8 @@
 set -euo pipefail
 source "$(dirname "$0")/../config.sh"
 for s in $SETS; do
-    mkdir -p "$REWEIGHT/set_$s/J$JOB_ID"
+    mkdir -p "$REWEIGHT/set_$s/$DATASET"
     cryogmm-reweight --double \
-        --log_likelihood "$CRYOSBI/inference/set_$s/J$JOB_ID/likelihoods.pt" \
-        --output         "$REWEIGHT/set_$s/J$JOB_ID/weights.pt"
+        --log_likelihood "$CRYOSBI/inference/set_$s/$DATASET/likelihoods.pt" \
+        --output         "$REWEIGHT/set_$s/$DATASET/weights.pt"
 done

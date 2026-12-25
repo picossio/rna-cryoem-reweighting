@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download and unpack the tutorial data (trajectory, CVs, closed reference, J1840 particles).
+# Download and unpack the tutorial data (trajectory, CVs, closed reference, Control Closed particles).
 # Optional: `00_get_data.sh --likelihoods` also fetches the Stage 2 likelihood matrices, so you
 # can skip cryoSBI training (no GPU needed) and go straight to Stage 3.
 set -euo pipefail

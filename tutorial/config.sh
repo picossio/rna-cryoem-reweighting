@@ -17,8 +17,9 @@ CLOSED_REF="$DATA_DIR/traj/closed_1GID_cg.pdb"
 CV_RMSD="$DATA_DIR/traj/rmsd_to_closed_1GID_stride16.dat"
 CV_MC="$DATA_DIR/traj/dist_MC_G108-A183_stride16.dat"
 CV_TL="$DATA_DIR/traj/dist_TL_A153-C223_stride16.dat"
-JOB_ID=1840                                     # particle dataset J1840 (closed control)
-PARTICLES="$DATA_DIR/particles/J${JOB_ID}"
+DATASET="control_closed"                        # the Control Closed particle set
+PARTICLES="$DATA_DIR/particles/$DATASET"
+GMM_JOB_ID=1                                    # cryoGMM labels each dataset with a number (output Job_1/)
 
 # Run settings (the paper uses 40 clusters and 5 seeds: 42,12345,162,160,70)
 N_CLUSTERS=20

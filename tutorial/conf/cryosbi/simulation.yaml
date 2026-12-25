@@ -1,5 +1,5 @@
 # P4-P6 tutorial: values from the paper (SI 3.2.1-3.2.2).
-# J1840: 128 px, 2.007 A/px, 300 kV, defocus 0.46-3.23 um.
+# Control Closed particles: 128 px, 2.007 A/px, 300 kV, defocus 0.46-3.23 um.
 # Junk class as in SI 3.2.1: 1 foreground particle + (n-1) background, n in [4,10].
 # garbage_foreground needs cryoSBI_classifier >= TODO_TAG (see the tutorial setup).
 simulation:

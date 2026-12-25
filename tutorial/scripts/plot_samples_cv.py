@@ -7,10 +7,10 @@ reference structure value. Writes the per-sample distances to --save_table.
 
 Example (tetraloop/receptor, A153-C223 in 1GID = BB2 beads 50,120 of the BB2-only samples):
   python plot_samples_cv.py \
-      --samples "gmm/20_centers/Job_1840/Set_{set_id}/gmm_samples/gmm_sample_BB2_*.pdb" \
+      --samples "gmm/20_centers/Job_1/Set_{set_id}/gmm_samples/gmm_sample_BB2_*.pdb" \
       --sample_beads 50,120 --prior_cv traj/dist_TL_A153-C223_stride16.dat \
-      --ref_value 7.75 --ref_label "closed (1GID)" --sets 0,1,2 --bin_width 5 \
-      --xlabel "Tetraloop–receptor distance A153–C223 [Å]" --out figures/samples_TL.png
+      --sets 0,1,2 --bin_width 15 --title "Distribution for control closed dataset" \
+      --xlabel "Tetraloop–receptor distance A153–C223 (Å)" --out figures/samples_TL.png
 """
 import argparse
 import glob
@@ -35,6 +35,7 @@ def main():
     p.add_argument("--ref_value", type=float, default=None)
     p.add_argument("--ref_label", default="reference")
     p.add_argument("--xlabel", required=True)
+    p.add_argument("--title", default=None)
     p.add_argument("--out", required=True)
     p.add_argument("--save_table", default=None)
     a = p.parse_args()
@@ -78,6 +79,8 @@ def main():
     if a.ref_value is not None:
         ax.plot([a.ref_value], [1.0], marker="v", ms=9, color=INK, clip_on=False, ls="none",
                 transform=ax.get_xaxis_transform(), zorder=5, label=f"{a.ref_label}: {a.ref_value:.1f} Å")
+    if a.title:
+        ax.set_title(a.title, loc="left", fontsize=11, color=INK)
     ax.set_xlabel(a.xlabel)
     ax.set_ylabel("Population %")
     ax.set_xlim(edges[0], edges[-1])

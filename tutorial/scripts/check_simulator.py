@@ -8,7 +8,7 @@ normalised). Also prints:
   - the fraction of simulated images that are junk, which should be about 1/(n_models + 1).
 
 Usage: python check_simulator.py --sim_conf conf/cryosbi/simulation.yaml --model_file models/set_0.pt \
-           --particles data/particles/J1840 --out check_simulator.png
+           --particles data/particles/control_closed --out check_simulator.png
 """
 import argparse
 import glob
