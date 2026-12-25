@@ -47,6 +47,7 @@ nav:
       - "3. Ensemble reweighting": stage3-reweighting.md
       - "4. Gaussian mixture model": stage4-gmm.md
   - Outputs: outputs.md
+  - Tutorial: tutorial.md
   - About: about.md
 
 plugins:

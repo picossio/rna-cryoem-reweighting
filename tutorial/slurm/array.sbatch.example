@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Generic Slurm wrapper: runs one per-set script for every set as an array job.
+#   sbatch --array=0-2 slurm/array.sbatch.example scripts/02b_train.sh
+# Adapt the resources and add the lines your cluster needs (partition, account, GPU type...).
+#SBATCH --job-name=p4p6-tutorial
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=64G
+#SBATCH --time=12:00:00
+#SBATCH --output=%x_%A_%a.out
+##SBATCH --partition=<your GPU partition>
+##SBATCH --account=<your account>
+##SBATCH --constraint=<GPU type, if needed>
+set -euo pipefail
+# Activate your environment here, e.g.  source /path/to/venv/bin/activate
+bash "$1" "$SLURM_ARRAY_TASK_ID"
