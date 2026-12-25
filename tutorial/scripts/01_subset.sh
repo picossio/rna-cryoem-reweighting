@@ -20,6 +20,6 @@ cryogmm-fps \
 python "$SCRIPTS/plot_fps_centers.py" \
     --cv_x "$CV_RMSD" --cv_y "$CV_MC" \
     --xlabel "RMSD to closed state, BB2 beads (Å)" --ylabel "MC/MCR distance G108–A183 (Å)" \
-    --centers "$CLUSTERS/set_{set_id}/center_idx.npy" --sets "${SETS// /,}" --seeds "$SEEDS" \
+    --centers "$CLUSTERS/set_{set_id}/center_idx.npy" --sets "${SETS// /,}" \
     --ref_y 18.68 --ref_label "closed state" \
     --out "$FIGURES/fps_${N_CLUSTERS}clusters_rmsd_vs_mc.png"

@@ -1,11 +1,11 @@
 """Stage 1 figure: the prior in a 2-D CV space with the FPS centers of each set on top.
 
 One panel per set. Grey points are all trajectory frames, crosses are that set's centers,
-the star is the reference (closed) state at RMSD 0, and the center closest to it is labelled.
+and the star is the reference (closed) state at RMSD 0.
 
 Example:
   python plot_fps_centers.py --cv_x rmsd.dat --cv_y mc.dat --ref_y 18.7 \
-      --centers "clusters/20_clusters/set_{set_id}/center_idx.npy" --sets 0,1,2 --seeds 42,12345,162 \
+      --centers "clusters/20_clusters/set_{set_id}/center_idx.npy" --sets 0,1,2 \
       --xlabel "RMSD to closed state (Å)" --ylabel "MC/MCR distance (Å)" --out fps.png
 """
 import argparse
@@ -30,7 +30,6 @@ def main():
     p.add_argument("--ylabel", required=True)
     p.add_argument("--centers", required=True, help="center_idx.npy path template with {set_id}.")
     p.add_argument("--sets", default="0,1,2")
-    p.add_argument("--seeds", default=None, help="Seeds, for the panel titles only.")
     p.add_argument("--ref_y", type=float, default=None,
                    help="y value of the reference state (drawn as a star at x=0); omit to skip.")
     p.add_argument("--ref_label", default="closed state")
@@ -39,20 +38,15 @@ def main():
 
     x, y = load_cv(a.cv_x), load_cv(a.cv_y)
     sets = [int(s) for s in a.sets.split(",")]
-    seeds = a.seeds.split(",") if a.seeds else [None] * len(sets)
     fig, axes = plt.subplots(1, len(sets), figsize=(5.2 * len(sets), 4.4), dpi=200, sharex=True, sharey=True,
                              squeeze=False)
-    for ax, s, seed in zip(axes[0], sets, seeds):
+    for ax, s in zip(axes[0], sets):
         ci = np.load(a.centers.format(set_id=s))
         ax.scatter(x, y, s=1.5, color=POINT, lw=0, rasterized=True, label=f"prior frames ({len(x):,})", zorder=1)
         ax.scatter(x[ci], y[ci], s=40, marker="x", color=BLUE, lw=2.2, label=f"cluster centers ({len(ci)})", zorder=3)
         if a.ref_y is not None:
             ax.scatter([0], [a.ref_y], s=70, marker="*", color=INK, lw=0, label=a.ref_label, zorder=4)
-        k = ci[np.argmin(x[ci])]
-        ax.annotate(f"closest center: {x[k]:.1f} Å", xy=(x[k], y[k]), xytext=(0.45, 0.07),
-                    textcoords="axes fraction", fontsize=8.5, color=INK,
-                    arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8, connectionstyle="arc3,rad=0.15"))
-        ax.set_title(f"Set {s}" + (f" (seed {seed})" if seed else ""), loc="left", fontsize=10, color=INK)
+        ax.set_title(f"Set {s}", loc="left", fontsize=10, color=INK)
         ax.set_xlabel(a.xlabel)
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)

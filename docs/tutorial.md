@@ -204,7 +204,8 @@ rather than following its density, as FPS intends:
 
 Notice where the closed state (star) sits: outside the prior. The closest
 representative is 4.5 Å away in sets 0 and 2, and 5.5 Å in set 1. These are the
-structures we expect the reweighting to pick out.
+structures we expect to get the highest weight in this closed-control particle
+set.
 
 !!! success "Outputs"
     `work/clusters/20_clusters/set_{0,1,2}/` — `center_*.pdb`,
