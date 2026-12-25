@@ -346,10 +346,10 @@ bash scripts/05_figures.sh
 
 ![Tetraloop–receptor distance on the GMM samples vs the prior](assets/images/tutorial/gmm_samples_TL.png)
 
-This is the result the control is designed for. About half of the samples have
-the tetraloop within 15 Å of its receptor, against 7% of the prior, and the open
-structures near 100 Å, a large part of the prior, are gone. The samples are
-somewhat broader than the representatives alone would suggest. Each Gaussian is
+This is the result the control is designed for. Nearly all of the samples (94%)
+have the tetraloop within 30 Å of its receptor, against 32% of the prior, and
+the open structures near 100 Å, a large part of the prior, are gone. Each
+Gaussian is
 centred on the mean of its cluster rather than on its representative, and FPS
 places representatives at the edges of their clusters. The 4.5 Å
 representative, for example, stands for frames between 4.5 and 12.6 Å from the
@@ -368,7 +368,7 @@ between it and a 7.9 Å structure whose tetraloop is not docked (24.6 Å across
 the contact, against 7.8 Å in the closed state). Each set describes the closed
 state with whatever representatives FPS happened to choose, and the spread
 between sets is the uncertainty this introduces. That is why the pipeline is run
-on several sets, and why the paper uses five.
+on several sets.
 
 !!! success "Outputs"
     `work/gmm/20_centers/Job_1/Set_{0,1,2}/gmm_samples/` — 200 PDBs per set,
@@ -381,8 +381,12 @@ on several sets, and why the paper uses five.
   and `SETS="0 1 2 3 4"` in `config.sh` and run the same scripts. With twice the
   representatives each cluster holds fewer frames, so keep an eye on the
   occupancy in Step 1 and on the fallback count in Step 4.
-- **Your own system.** The steps carry over unchanged. What needs thought is
-  in Step 1: the alignment selection, the CVs that separate your states, and
+- **Your own system.** The main thing that changes is the modelling of the
+  prior ensemble: different force fields or sampling techniques can be used, as
+  in [the paper](https://doi.org/10.64898/2026.10.11.758367). The key
+  requirements are to fix the secondary structure and to cover the full
+  conformational space (see [Prior ensemble](inputs-cg-sampling.md)). Once this
+  is done, the steps here remain the same. What needs thought is in Step 1: the alignment selection, the CVs that separate your states, and
   the number of representatives (see
   [Choosing the parameters](stage1-conformational-subset.md#choosing-the-parameters)).
   In Step 2, set the box size and pixel size of your particles in
