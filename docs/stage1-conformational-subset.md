@@ -37,8 +37,8 @@ cryogmm-fps \
     --output_root          /data/clusters/my_system \
     --alignment_selection  "(resi > 108) and name BB2" \
     --cv                   file:/data/traj/rmsd_to_closed.dat \
-    --cv                   dist:33,529 \
-    --cv_labels            "RMSD to closed state" "CV2, dist(G6-A81)" \
+    --cv                   file:/data/traj/dist_G6-A81.dat \
+    --cv_labels            "RMSD to closed state (Å)" "dist(G6-A81) (Å)" \
     --n_clusters           40 \
     --seeds                42,12345,162,160,70 \
     --backend              numpy \
@@ -46,7 +46,7 @@ cryogmm-fps \
 ```
 
 These are the settings used in the paper for the P4-P6 domain: the CV space is
-spanned by an RMSD to the closed state and the G6-A81 distance. The command
+spanned by an RMSD to the closed state and the G6-A81 distance, both in Å. The command
 picks 40 representative frames spread out over that space, assigns every other
 frame to its nearest representative, and repeats the whole thing for five
 random seeds. It takes a few minutes for ~10⁵ frames and needs no GPU.
@@ -141,7 +141,7 @@ trajectory:
 
 | Spec | Meaning |
 |------|---------|
-| `dist:i,j` | Distance between atoms `i` and `j` |
+| `dist:i,j` | Distance between atoms `i` and `j`, in nm (MDTraj units) |
 | `angle:i,j,k` | Angle at atom `j` |
 | `torsion:i,j,k,l` | Dihedral angle |
 | `file:path` | A column of text, e.g. an externally computed RMSD trajectory |
@@ -153,11 +153,12 @@ than genuine conformational change. In the example above, P4-P6 is superposed
 on the backbone beads of residues beyond 108, and the two CVs are an RMSD to
 the closed state and the G6-A81 distance.
 
-??? example "Computing the RMSD to the closed state"
-    The RMSD column is computed outside cryoGMM and passed in with `file:`. For
-    P4-P6, each frame is superposed onto a Martini model of the closed crystal
-    structure (1GID) using all BB2 beads, and the RMSD is taken over the same
-    beads:
+??? example "Computing the CVs in Å"
+    Both columns are computed outside cryoGMM and passed in with `file:`, so
+    they share one unit. For P4-P6, each frame is superposed onto a Martini
+    model of the closed crystal structure (1GID) using all BB2 beads, and the
+    RMSD is taken over the same beads. The G6-A81 distance (G108–A183 in 1GID
+    numbering) is between BB2 beads 33 and 529:
 
     ```python
     import mdtraj as md, numpy as np
@@ -165,16 +166,19 @@ the closed state and the G6-A81 distance.
     ref = md.load("closed_cg.pdb")
     bb2 = traj.top.select("name BB2")
     rmsd = 10 * md.rmsd(traj.atom_slice(bb2), ref.atom_slice(ref.top.select("name BB2")))
+    dist = 10 * md.compute_distances(traj, [[33, 529]])[:, 0]
     np.savetxt("rmsd_to_closed.dat", rmsd)   # Å, one row per frame
+    np.savetxt("dist_G6-A81.dat", dist)      # Å
     ```
 
     The [tutorial](tutorial.md) ships this as `tutorial/scripts/compute_cvs.py`.
 
 !!! warning "CVs are compared on their raw scale"
     FPS uses a plain Euclidean metric, so a CV spanning a wider numerical range
-    counts for more when the centers are chosen — the example above mixes an
-    RMSD in Å with a distance in nm. Rescale the columns and pass them with
-    `--cv_path` if you want the CVs weighted equally.
+    counts for more when the centers are chosen. Keep all CVs in one unit: the
+    example passes both in Å, whereas the built-in `dist:` spec gives nm. Rescale
+    the columns and pass them with `--cv_path` if you want the CVs weighted
+    equally.
 
 ### How many clusters
 
