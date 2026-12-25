@@ -153,6 +153,23 @@ than genuine conformational change. In the example above, P4-P6 is superposed
 on the backbone beads of residues beyond 108, and the two CVs are an RMSD to
 the closed state and the G6-A81 distance.
 
+??? example "Computing the RMSD to the closed state"
+    The RMSD column is computed outside cryoGMM and passed in with `file:`. For
+    P4-P6, each frame is superposed onto a Martini model of the closed crystal
+    structure (1GID) using all BB2 beads, and the RMSD is taken over the same
+    beads:
+
+    ```python
+    import mdtraj as md, numpy as np
+    traj = md.load("traj.xtc", top="top.pdb")
+    ref = md.load("closed_cg.pdb")
+    bb2 = traj.top.select("name BB2")
+    rmsd = 10 * md.rmsd(traj.atom_slice(bb2), ref.atom_slice(ref.top.select("name BB2")))
+    np.savetxt("rmsd_to_closed.dat", rmsd)   # Å, one row per frame
+    ```
+
+    The [tutorial](tutorial.md) ships this as `tutorial/scripts/compute_cvs.py`.
+
 !!! warning "CVs are compared on their raw scale"
     FPS uses a plain Euclidean metric, so a CV spanning a wider numerical range
     counts for more when the centers are chosen — the example above mixes an

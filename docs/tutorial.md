@@ -20,7 +20,8 @@ closed fold: only 0.3% of its frames lie within 6 Å RMSD of the closed
 structure.
 
 The **particles** are a small *closed control*: 1,346 particle images
-that were selected to be in the closed conformation (see
+that were selected to be in the closed conformation with
+[CryoSieve](https://doi.org/10.1038/s41467-023-43555-x) (see
 [the paper](https://doi.org/10.64898/2026.10.11.758367)).
 
 !!! warning "A control, not a template for particle selection"
@@ -348,12 +349,7 @@ bash scripts/05_figures.sh
 
 This is the result the control is designed for. Nearly all of the samples (94%)
 have the tetraloop within 30 Å of its receptor, against 32% of the prior, and
-the open structures near 100 Å, a large part of the prior, are gone. Each
-Gaussian is
-centred on the mean of its cluster rather than on its representative, and FPS
-places representatives at the edges of their clusters. The 4.5 Å
-representative, for example, stands for frames between 4.5 and 12.6 Å from the
-closed state.
+the open structures near 100 Å, a large part of the prior, are gone.
 
 The sampler is not seeded, so your samples will differ from ours structure by
 structure. Their distribution should be the same.

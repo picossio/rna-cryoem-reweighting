@@ -24,9 +24,14 @@ Installing cryoGMM (see [Overview](overview.md#software)) puts the
 
 ```bash
 cryogmm-reweight \
-    --log_likelihood /data/likelihood/set_0/J1001/log_likelihood.npy \
+    --log_likelihood /data/inference/set_0/J1001/likelihoods.pt \
     --output         /data/sbi/set_0/J1001/weights.pt
 ```
+
+The matrix from [Stage 2](stage2-likelihood.md) goes in as it is. cryoSBI's
+`likelihoods.pt` holds logits, which are log-likelihoods up to a constant that
+is the same across each row, and the reweighting does not depend on that
+constant.
 
 Run it once per job and per set. It is cheap — one pass over the likelihood
 matrix per iteration, typically converging in tens to hundreds of iterations —

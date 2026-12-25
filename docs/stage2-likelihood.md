@@ -85,9 +85,9 @@ simulation:
   n_bg_max: 3
   padding_factor: 1.25       # canvas for placing neighbours
   exclusion_radius: 0.0
-  max_placement_attempts: 500
+  max_placement_attempts: 1000
   garbage_class: true        # adds the junk column
-  min_garbage: 5             # a junk image is a pile-up of 5–10 structures
+  min_garbage: 4             # a junk image holds 4–10 structures
   max_garbage: 10
 ```
 

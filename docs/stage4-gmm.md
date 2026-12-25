@@ -105,7 +105,8 @@ weights, a point is drawn from its Gaussian, and it is mapped back to Cartesian
 coordinates. A Gaussian in shape space has no notion of chemistry, so some
 draws come back with stretched or compressed backbone bonds. Each proposal is
 therefore checked against the distribution of consecutive bond lengths measured
-over the whole prior ensemble, and rejected if it is implausible — which is why
+over the whole prior ensemble, and rejected if they are implausible on
+average over all bonds (a single stretched bond can pass) — which is why
 the sampler over-proposes by `--bond_oversample_factor` and then filters down
 to `--n_samples`.
 
