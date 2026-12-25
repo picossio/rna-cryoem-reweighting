@@ -1,8 +1,8 @@
 # Tutorial: the P4-P6 closed control
 
-This page runs the whole pipeline end to end on a small example, from a
+This page presents a small example, from a
 coarse-grained trajectory and a stack of particle images to a reweighted
-ensemble. The commands are the same ones described in the
+ensemble. The stages are the same ones described in the
 [Pipeline](stage1-conformational-subset.md) pages. Here they are wrapped in
 short scripts, one per step.
 
@@ -11,8 +11,7 @@ short scripts, one per step.
 The system is the **P4-P6 domain** of the *Tetrahymena* group I intron, the RNA
 studied in [this paper](https://doi.org/10.64898/2026.10.11.758367). In its
 closed state the molecule folds back on itself, forming the **tetraloop** (TL) and **metal core** (MC) tertiary
-contacts. Opening either contact lets the two arms of the domain swing
-apart. The distance across each contact, together with the RMSD to the closed
+contacts. The distance across each contact, together with the RMSD to the closed
 state, tracks how folded a conformation is.
 
 The **prior ensemble** is a set of Martini simulations of the monomer. It
@@ -39,18 +38,18 @@ paper. Only the size changes; the settings of every stage are the same.
 
 | | Tutorial | Paper |
 |---|---|---|
-| Prior ensemble | Martini monomer, every 16th frame (11,114 frames) | all 177,819 frames, monomer and dimers |
+| Prior ensemble | 11,114 frames | 177,819 frames |
 | Representatives *K* | 20 | 40 |
-| Sets (FPS seeds) | 3 (42, 12345, 162) | 5 (42, 12345, 162, 160, 70) |
-| Particles | J1840, 1,346 closed-control particles | the full datasets |
-| Likelihood columns | 20 conformations + junk | 40 conformations + 2 dimers + junk |
+| Sets | 3 | 5 |
+| Particles | 1,346 closed-control particles | the full datasets |
+| Composition | 20 monomers + junk | 40 monomers, 2 dimers + junk |
 
 ### What you need
 
 | Step | Hardware | Time |
 |---|---|---|
 | 1. Conformational subset | CPU | under a minute |
-| 2. Likelihood (cryoSBI) | one GPU per set | ~3.5 h training per set on an H100; inference in seconds |
+| 2. Likelihood (cryoSBI) | one GPU per set | ~3.5 h training per set; inference in seconds |
 | 3. Ensemble reweighting | CPU | seconds |
 | 4. Gaussian mixture model | CPU or GPU | under a minute |
 
